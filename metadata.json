@@ -1,0 +1,6 @@
+{
+  "name": "Hazari KING",
+  "description": "Product Requirement Document for Hazari KING",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
