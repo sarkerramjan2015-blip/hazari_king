@@ -34,7 +34,7 @@ class GameSession(val config: GameConfig) {
     private val deckManager = DeckManager()
 
     init {
-        val botNames = listOf("রাশেদ", "তানভীর", "নাদিম")
+        val botNames = listOf("Rashed", "Tanvir", "Nadim")
         players = listOf(
             Player(id = "human", displayName = config.humanPlayerName, seatIndex = 0)
         ) + (1..3).map { i ->

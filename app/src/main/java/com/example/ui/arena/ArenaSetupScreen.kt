@@ -46,13 +46,13 @@ fun ArenaSetupScreen(
             IconButton(onClick = onBack) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back", tint = Color(0xFFD97706))
             }
-            Text("Bot Arena", color = Color(0xFFFDE68A), fontSize = 24.sp, fontWeight = FontWeight.Bold)
+            Text("Play Now", color = Color(0xFFFDE68A), fontSize = 24.sp, fontWeight = FontWeight.Bold)
         }
 
         Spacer(modifier = Modifier.height(32.dp))
 
         // Player Name
-        Text("আপনার নাম", color = Color(0xFF94A3B8), fontSize = 14.sp)
+        Text("Your Name", color = Color(0xFF94A3B8), fontSize = 14.sp)
         Spacer(modifier = Modifier.height(8.dp))
         OutlinedTextField(
             value = playerName,
@@ -70,13 +70,13 @@ fun ArenaSetupScreen(
         Spacer(modifier = Modifier.height(32.dp))
 
         // Difficulty Selection
-        Text("কঠিনতা নির্বাচন", color = Color(0xFF94A3B8), fontSize = 14.sp)
+        Text("Select Difficulty", color = Color(0xFF94A3B8), fontSize = 14.sp)
         Spacer(modifier = Modifier.height(12.dp))
 
         DifficultyCard(
             difficulty = BotDifficulty.EASY,
-            title = "সোজা বট (Easy)",
-            subtitle = "নতুনদের জন্য — বট সহজে সেট বানায়",
+            title = "Easy Bot",
+            subtitle = "For beginners — bot makes easy sets",
             emoji = "😊",
             isSelected = selectedDifficulty == BotDifficulty.EASY,
             onClick = { selectedDifficulty = BotDifficulty.EASY }
@@ -84,8 +84,8 @@ fun ArenaSetupScreen(
         Spacer(modifier = Modifier.height(10.dp))
         DifficultyCard(
             difficulty = BotDifficulty.MEDIUM,
-            title = "মাঝারি বট (Medium)",
-            subtitle = "চ্যালেঞ্জিং — বট ভালো কম্বিনেশন খোঁজে",
+            title = "Medium Bot",
+            subtitle = "Challenging — bot finds good combinations",
             emoji = "🎯",
             isSelected = selectedDifficulty == BotDifficulty.MEDIUM,
             onClick = { selectedDifficulty = BotDifficulty.MEDIUM }
@@ -93,8 +93,8 @@ fun ArenaSetupScreen(
         Spacer(modifier = Modifier.height(10.dp))
         DifficultyCard(
             difficulty = BotDifficulty.HARD,
-            title = "কঠিন বট (Hard)",
-            subtitle = "প্রো লেভেল — বট সবচেয়ে ভালো সেট বানায়",
+            title = "Hard Bot",
+            subtitle = "Pro level — bot makes the best sets",
             emoji = "🔥",
             isSelected = selectedDifficulty == BotDifficulty.HARD,
             onClick = { selectedDifficulty = BotDifficulty.HARD }
@@ -104,7 +104,7 @@ fun ArenaSetupScreen(
 
         // Info text
         Text(
-            "💡 অ্যাডাপ্টিভ মোড চালু আছে — গেম আপনার স্কিল অনুযায়ী অটো-অ্যাডজাস্ট হবে",
+            "💡 Adaptive mode is on — game auto-adjusts to your skill level",
             color = Color(0xFF64748B),
             fontSize = 12.sp,
             textAlign = TextAlign.Center,
@@ -124,7 +124,7 @@ fun ArenaSetupScreen(
         ) {
             Icon(Icons.Filled.PlayArrow, "Start", tint = Color.Black)
             Spacer(modifier = Modifier.width(8.dp))
-            Text("গেম শুরু করো", color = Color.Black, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text("Start Game", color = Color.Black, fontSize = 18.sp, fontWeight = FontWeight.Bold)
         }
     }
 }

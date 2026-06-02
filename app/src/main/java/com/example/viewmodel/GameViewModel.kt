@@ -79,6 +79,11 @@ class GameViewModel : ViewModel() {
     private var timerJob: Job? = null
 
     private var currentConfig: GameConfig? = null
+    private var statsStorage: com.example.data.storage.PlayerStatsStorage? = null
+
+    fun setStatsStorage(storage: com.example.data.storage.PlayerStatsStorage) {
+        statsStorage = storage
+    }
 
     fun startGame(config: GameConfig) {
         currentConfig = config
@@ -338,6 +343,11 @@ class GameViewModel : ViewModel() {
                         )
                     )
                 }
+
+                // Save stats
+                val humanScore = mr.finalScores["human"] ?: 0
+                val won = mr.winnerId == "human"
+                statsStorage?.updateStats(won, humanScore, humanScore)
             } else {
                 _state.update { it.copy(phase = GamePhase.ROUND_END) }
             }

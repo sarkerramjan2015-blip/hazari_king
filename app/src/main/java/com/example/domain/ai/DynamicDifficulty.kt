@@ -99,16 +99,16 @@ class DynamicDifficulty {
         return when (engagementZone) {
             EngagementZone.COMEBACK_MODE -> {
                 when (lossStreak) {
-                    3 -> "সুযোগ আছে! আবার চেষ্টা করো!"
-                    4 -> "একটু ফোকাস করো — তুমি পারবে!"
-                    else -> "আয়রে! শেষ রাউন্ডে সব বদলাতে পারে!"
+                    3 -> "You've got this! Try again!"
+                    4 -> "Stay focused — you can do it!"
+                    else -> "Hey! Everything can change in the last round!"
                 }
             }
             EngagementZone.CHALLENGE_MODE -> {
                 when (winStreak) {
-                    3 -> "দারুণ খেলা! কঠিন চ্যালেঞ্জ আসছে..."
-                    4 -> "অসাধারণ! তুমি অন্য লেভেলে!"
-                    else -> "🔥 অপরাজিত সিরিজ! কে থামাবে?"
+                    3 -> "Great play! Tough challenge coming..."
+                    4 -> "Amazing! You're on another level!"
+                    else -> "🔥 Undefeated streak! Who will stop it?"
                 }
             }
             EngagementZone.FLOW_STATE -> null

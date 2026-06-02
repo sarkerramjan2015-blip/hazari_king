@@ -48,7 +48,7 @@ fun ScoreboardScreen(
         if (isMatchOver && matchResult != null) {
             Spacer(modifier = Modifier.height(32.dp))
             Text(
-                if (matchResult.winnerIsHuman) "🏆 বিজয়ী!" else "😢 ম্যাচ শেষ",
+                if (matchResult.winnerIsHuman) "🏆 Winner!" else "😢 Match Over",
                 color = if (matchResult.winnerIsHuman) Color(0xFFFDE68A) else Color(0xFF94A3B8),
                 fontSize = 32.sp,
                 fontWeight = FontWeight.Black,
@@ -56,14 +56,14 @@ fun ScoreboardScreen(
                 modifier = Modifier.fillMaxWidth()
             )
             Text(
-                if (matchResult.winnerIsHuman) "আপনি জিতেছেন!" else "${matchResult.winnerName} জিতেছে!",
+                if (matchResult.winnerIsHuman) "You Won!" else "${matchResult.winnerName} Won!",
                 color = Color.White,
                 fontSize = 18.sp,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )
             Text(
-                "${matchResult.totalRounds} রাউন্ড খেলা হয়েছে",
+                "${matchResult.totalRounds} rounds played",
                 color = Color(0xFF94A3B8),
                 fontSize = 14.sp,
                 textAlign = TextAlign.Center,
@@ -73,7 +73,7 @@ fun ScoreboardScreen(
         } else {
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                "রাউন্ড ${state.roundNumber} সম্পন্ন",
+                "Round ${state.roundNumber} Complete",
                 color = Color(0xFFFDE68A),
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
@@ -90,7 +90,7 @@ fun ScoreboardScreen(
             shape = RoundedCornerShape(16.dp)
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
-                Text("স্কোরবোর্ড", color = Color(0xFFD97706), fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Text("Scoreboard", color = Color(0xFFD97706), fontSize = 16.sp, fontWeight = FontWeight.Bold)
                 Spacer(modifier = Modifier.height(12.dp))
 
                 // Progress bars toward 1000
@@ -104,7 +104,7 @@ fun ScoreboardScreen(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text(
-                                player.displayName + if (isHuman) " (আপনি)" else "",
+                                player.displayName + if (isHuman) " (You)" else "",
                                 color = if (isHuman) Color(0xFFD97706) else Color.White,
                                 fontSize = 14.sp,
                                 fontWeight = if (isHuman) FontWeight.Bold else FontWeight.Medium
@@ -133,7 +133,7 @@ fun ScoreboardScreen(
 
                         if (player.lastRoundScore > 0) {
                             Text(
-                                "এই রাউন্ড: +${player.lastRoundScore}",
+                                "This Round: +${player.lastRoundScore}",
                                 color = Color(0xFF10B981),
                                 fontSize = 11.sp
                             )
@@ -152,7 +152,7 @@ fun ScoreboardScreen(
                 shape = RoundedCornerShape(16.dp)
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("সেট বিজয়ী", color = Color(0xFFD97706), fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                    Text("Set Winners", color = Color(0xFFD97706), fontSize = 14.sp, fontWeight = FontWeight.Bold)
                     Spacer(modifier = Modifier.height(8.dp))
 
                     result.setWinners.forEach { winner ->
@@ -163,7 +163,7 @@ fun ScoreboardScreen(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text(
-                                "সেট ${winner.setIndex + 1}",
+                                "Set ${winner.setIndex + 1}",
                                 color = Color(0xFF94A3B8),
                                 fontSize = 13.sp
                             )
@@ -189,9 +189,9 @@ fun ScoreboardScreen(
         // DDA engagement zone indicator
         if (state.engagementZone.isNotEmpty()) {
             val zoneText = when (state.engagementZone) {
-                "COMEBACK_MODE" -> "💪 কামব্যাক মোড — বোনাস XP!"
-                "CHALLENGE_MODE" -> "🔥 চ্যালেঞ্জ মোড — কঠিন প্রতিযোগিতা!"
-                else -> "⚡ ফ্লো স্টেট — ভারসাম্যপূর্ণ খেলা"
+                "COMEBACK_MODE" -> "💪 Comeback Mode — Bonus XP!"
+                "CHALLENGE_MODE" -> "🔥 Challenge Mode — Tough Competition!"
+                else -> "⚡ Flow State — Balanced Play"
             }
             Text(
                 zoneText,
@@ -206,7 +206,7 @@ fun ScoreboardScreen(
         // XP multiplier
         if (state.xpMultiplier > 1f) {
             Text(
-                "✨ ${String.format("%.1f", state.xpMultiplier)}x XP বোনাস!",
+                "✨ ${String.format("%.1f", state.xpMultiplier)}x XP Bonus!",
                 color = Color(0xFFFDE68A),
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Bold,
@@ -228,7 +228,7 @@ fun ScoreboardScreen(
             ) {
                 Icon(Icons.Filled.Home, "Lobby", tint = Color.Black)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("লবিতে ফিরে যাও", color = Color.Black, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Text("Back to Lobby", color = Color.Black, fontSize = 16.sp, fontWeight = FontWeight.Bold)
             }
         } else {
             Button(
@@ -241,14 +241,14 @@ fun ScoreboardScreen(
             ) {
                 Icon(Icons.Filled.PlayArrow, "Next", tint = Color.Black)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("পরবর্তী রাউন্ড", color = Color.Black, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Text("Next Round", color = Color.Black, fontSize = 16.sp, fontWeight = FontWeight.Bold)
             }
             Spacer(modifier = Modifier.height(8.dp))
             TextButton(
                 onClick = onBackToLobby,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("লবিতে ফিরে যাও", color = Color(0xFF94A3B8), fontSize = 14.sp)
+                Text("Back to Lobby", color = Color(0xFF94A3B8), fontSize = 14.sp)
             }
         }
     }

@@ -28,10 +28,13 @@ fun HazariLobbyScreen(
     modifier: Modifier = Modifier,
     onBotArenaClick: () -> Unit = {},
     onTournamentClick: () -> Unit = {},
-    onFriendsClick: () -> Unit = {}
+    onFriendsClick: () -> Unit = {},
+    onBluetoothClick: () -> Unit = {},
+    onProfileClick: () -> Unit = {},
+    onShopClick: () -> Unit = {}
 ) {
     Column(modifier = modifier.fillMaxSize()) {
-        TopProfileBar()
+        TopProfileBar(onProfileClick = onProfileClick)
 
         HeroAndModesSection(
             modifier = Modifier
@@ -39,20 +42,22 @@ fun HazariLobbyScreen(
                 .fillMaxWidth(),
             onBotArenaClick = onBotArenaClick,
             onTournamentClick = onTournamentClick,
-            onFriendsClick = onFriendsClick
+            onFriendsClick = onFriendsClick,
+            onBluetoothClick = onBluetoothClick
         )
 
-        BottomNavigationBar()
+        BottomNavigationBar(onProfileClick = onProfileClick, onShopClick = onShopClick)
     }
 }
 
 @Composable
-private fun TopProfileBar() {
+private fun TopProfileBar(onProfileClick: () -> Unit = {}) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 12.dp)
-            .statusBarsPadding(),
+            .statusBarsPadding()
+            .clickable(onClick = onProfileClick),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -127,7 +132,8 @@ private fun HeroAndModesSection(
     modifier: Modifier = Modifier,
     onBotArenaClick: () -> Unit,
     onTournamentClick: () -> Unit,
-    onFriendsClick: () -> Unit
+    onFriendsClick: () -> Unit,
+    onBluetoothClick: () -> Unit
 ) {
     Column(
         modifier = modifier
@@ -164,13 +170,13 @@ private fun HeroAndModesSection(
             ) {
                 Text("🎁", fontSize = 20.sp)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("দৈনিক বোনাস: ১০০ কয়েন সংগ্রহ করো!", color = Color(0xFFFDE68A), fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                Text("Daily Bonus: Collect 100 coins!", color = Color(0xFFFDE68A), fontSize = 13.sp, fontWeight = FontWeight.Bold)
             }
         }
 
         // Mode cards
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            // Bot Arena — Primary action
+            // Play Now — Primary action
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -195,8 +201,8 @@ private fun HeroAndModesSection(
                 }
                 Spacer(modifier = Modifier.width(16.dp))
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Bot Arena", color = Color(0xFFFDE68A), fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                    Text("অফলাইন প্র্যাকটিস • Easy/Medium/Hard", color = Color(0xFFD97706), fontSize = 11.sp)
+                    Text("Play Now", color = Color(0xFFFDE68A), fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                    Text("Offline Practice • Easy/Medium/Hard", color = Color(0xFFD97706), fontSize = 11.sp)
                 }
                 Text("▶", color = Color(0xFFD97706), fontSize = 20.sp)
             }
@@ -225,7 +231,7 @@ private fun HeroAndModesSection(
                 Spacer(modifier = Modifier.width(16.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text("Grand Tournament", color = MaterialTheme.colorScheme.onBackground, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                    Text("অনলাইন রিয়েল-টাইম • শীঘ্রই আসছে", color = Color(0xFF94A3B8), fontSize = 11.sp)
+                    Text("Online Real-time • Coming Soon", color = Color(0xFF94A3B8), fontSize = 11.sp)
                 }
                 Box(
                     modifier = Modifier
@@ -260,7 +266,36 @@ private fun HeroAndModesSection(
                 Spacer(modifier = Modifier.width(16.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text("Friends Table", color = MaterialTheme.colorScheme.onBackground, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                    Text("প্রাইভেট রুম • শীঘ্রই আসছে", color = Color(0xFF94A3B8), fontSize = 11.sp)
+                    Text("Private Room • Coming Soon", color = Color(0xFF94A3B8), fontSize = 11.sp)
+                }
+                Icon(Icons.Filled.PlayArrow, "Go", tint = Color(0xFF475569))
+            }
+
+            // Bluetooth Table
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(80.dp)
+                    .background(Color(0xFF1E293B), RoundedCornerShape(24.dp))
+                    .border(1.dp, Color(0xFF334155), RoundedCornerShape(24.dp))
+                    .clip(RoundedCornerShape(24.dp))
+                    .clickable(onClick = onBluetoothClick)
+                    .padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(48.dp)
+                        .border(1.dp, Color(0xFF334155), RoundedCornerShape(16.dp))
+                        .background(Color(0xFF1E293B), RoundedCornerShape(16.dp)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(Icons.Filled.Bluetooth, "Bluetooth", tint = Color(0xFFF59E0B), modifier = Modifier.size(24.dp))
+                }
+                Spacer(modifier = Modifier.width(16.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("Bluetooth Table", color = MaterialTheme.colorScheme.onBackground, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                    Text("Local Multiplayer • No Internet", color = Color(0xFF94A3B8), fontSize = 11.sp)
                 }
                 Icon(Icons.Filled.PlayArrow, "Go", tint = Color(0xFF475569))
             }
@@ -269,7 +304,7 @@ private fun HeroAndModesSection(
 }
 
 @Composable
-private fun BottomNavigationBar() {
+private fun BottomNavigationBar(onProfileClick: () -> Unit = {}, onShopClick: () -> Unit = {}) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -279,21 +314,21 @@ private fun BottomNavigationBar() {
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        BottomNavItem("হোম", Icons.Filled.Home, isSelected = true)
-        BottomNavItem("শপ", Icons.Filled.ShoppingCart, isSelected = false)
-        BottomNavItem("র‍্যাঙ্ক", Icons.Filled.Star, isSelected = false)
-        BottomNavItem("ইভেন্ট", Icons.Filled.Email, isSelected = false)
-        BottomNavItem("প্রোফাইল", Icons.Filled.Person, isSelected = false)
+        BottomNavItem("Home", Icons.Filled.Home, isSelected = true)
+        BottomNavItem("Shop", Icons.Filled.ShoppingCart, isSelected = false, onClick = onShopClick)
+        BottomNavItem("Rank", Icons.Filled.Star, isSelected = false)
+        BottomNavItem("Event", Icons.Filled.Email, isSelected = false)
+        BottomNavItem("Profile", Icons.Filled.Person, isSelected = false, onClick = onProfileClick)
     }
 }
 
 @Composable
-private fun BottomNavItem(label: String, icon: ImageVector, isSelected: Boolean) {
+private fun BottomNavItem(label: String, icon: ImageVector, isSelected: Boolean, onClick: () -> Unit = {}) {
     val color = if (isSelected) Color(0xFFD97706) else Color(0xFF64748B)
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(4.dp),
-        modifier = Modifier.clickable { }
+        modifier = Modifier.clickable(onClick = onClick)
     ) {
         Icon(icon, label, tint = color, modifier = Modifier.size(24.dp))
         Text(label, color = color, fontSize = 10.sp, fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium)

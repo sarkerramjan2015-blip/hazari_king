@@ -93,7 +93,7 @@ fun GameTableScreen(
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     CircularProgressIndicator(color = Color(0xFFD97706))
                     Spacer(modifier = Modifier.height(16.dp))
-                    Text("তাস বিতরণ করা হচ্ছে...", color = Color.White, fontSize = 16.sp)
+                    Text("Dealing cards...", color = Color.White, fontSize = 16.sp)
                 }
             }
         }
@@ -113,7 +113,7 @@ private fun TopGameBar(state: GameState) {
     ) {
         // Round info
         Text(
-            "রাউন্ড ${state.roundNumber}",
+            "Round ${state.roundNumber}",
             color = Color(0xFF94A3B8),
             fontSize = 14.sp,
             fontWeight = FontWeight.Medium
@@ -143,11 +143,11 @@ private fun TopGameBar(state: GameState) {
 
         // Phase indicator
         val phaseText = when (state.phase) {
-            GamePhase.DEALING -> "তাস বিতরণ..."
-            GamePhase.SORTING -> "তাস সাজাও"
-            GamePhase.LOCKED -> "লক হয়েছে"
-            GamePhase.SHOWDOWN -> "রিভিল"
-            GamePhase.SCORING -> "স্কোর গণনা"
+            GamePhase.DEALING -> "Dealing..."
+            GamePhase.SORTING -> "Arrange Cards"
+            GamePhase.LOCKED -> "Locked"
+            GamePhase.SHOWDOWN -> "Reveal"
+            GamePhase.SCORING -> "Scoring"
             else -> ""
         }
         Text(phaseText, color = Color(0xFFD97706), fontSize = 14.sp, fontWeight = FontWeight.Bold)
@@ -208,7 +208,7 @@ private fun CenterSlotPreview(state: GameState, onSlotClick: (Int) -> Unit, modi
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         Text(
-            if (state.phase == GamePhase.LOCKED) "✅ হাত লক হয়েছে" else "তাস ৪ সেটে সাজাও (৩-৩-৩-৪)",
+            if (state.phase == GamePhase.LOCKED) "✅ Hand Locked" else "Arrange cards in 4 sets (3-3-3-4)",
             color = Color.White.copy(alpha = 0.7f),
             fontSize = 12.sp
         )
@@ -226,7 +226,7 @@ private fun CenterSlotPreview(state: GameState, onSlotClick: (Int) -> Unit, modi
 
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
-                        "সেট ${index + 1}",
+                        "Set ${index + 1}",
                         color = if (isSelected) Color(0xFFD97706) else Color(0xFF64748B),
                         fontSize = 9.sp
                     )
@@ -280,14 +280,14 @@ private fun ShowdownOverlay(state: GameState, modifier: Modifier) {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            "সেট ${state.currentSetReveal + 1} রিভিল",
+            "Set ${state.currentSetReveal + 1} Reveal",
             color = Color(0xFFFDE68A),
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold
         )
         Spacer(modifier = Modifier.height(12.dp))
         Text(
-            "সবার হাত দেখানো হচ্ছে...",
+            "Revealing all hands...",
             color = Color.White.copy(alpha = 0.7f),
             fontSize = 14.sp
         )
@@ -303,7 +303,7 @@ private fun ScoringOverlay(state: GameState, modifier: Modifier) {
             .padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text("রাউন্ড স্কোর", color = Color(0xFFFDE68A), fontSize = 20.sp, fontWeight = FontWeight.Bold)
+        Text("Round Score", color = Color(0xFFFDE68A), fontSize = 20.sp, fontWeight = FontWeight.Bold)
         Spacer(modifier = Modifier.height(16.dp))
 
         result.setWinners.forEachIndexed { i, winner ->
@@ -311,7 +311,7 @@ private fun ScoringOverlay(state: GameState, modifier: Modifier) {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text("সেট ${i + 1}", color = Color(0xFF94A3B8), fontSize = 13.sp)
+                Text("Set ${i + 1}", color = Color(0xFF94A3B8), fontSize = 13.sp)
                 Text(
                     "${winner.winnerName} (+${winner.pointsWon})",
                     color = Color(0xFF10B981),
@@ -334,7 +334,7 @@ private fun ScoringOverlay(state: GameState, modifier: Modifier) {
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    name + if (isHuman) " (আপনি)" else "",
+                    name + if (isHuman) " (You)" else "",
                     color = if (isHuman) Color(0xFFD97706) else Color.White,
                     fontSize = 14.sp,
                     fontWeight = if (isHuman) FontWeight.Bold else FontWeight.Normal
@@ -385,7 +385,7 @@ private fun BottomPlayerArea(state: GameState, viewModel: GameViewModel) {
             ) {
                 // Auto Arrange
                 ActionButton(
-                    text = "⚡ অটো সাজাও",
+                    text = "⚡ Auto Arrange",
                     onClick = { viewModel.autoArrange() },
                     color = Color(0xFF10B981),
                     enabled = !state.isAutoArranging,
@@ -393,7 +393,7 @@ private fun BottomPlayerArea(state: GameState, viewModel: GameViewModel) {
                 )
                 // Hint
                 ActionButton(
-                    text = "💡 ইঙ্গিত",
+                    text = "💡 Hint",
                     onClick = { viewModel.showHint() },
                     color = Color(0xFFF59E0B),
                     enabled = !state.isHintActive,
@@ -402,7 +402,7 @@ private fun BottomPlayerArea(state: GameState, viewModel: GameViewModel) {
                 // Lock
                 val allFilled = state.slots.map { it.size } == listOf(3, 3, 3, 4)
                 ActionButton(
-                    text = "🔒 লক করো",
+                    text = "🔒 Lock",
                     onClick = { viewModel.lockHand() },
                     color = if (allFilled) Color(0xFFD97706) else Color(0xFF475569),
                     enabled = allFilled,
@@ -569,15 +569,15 @@ private fun OpponentView(player: com.example.viewmodel.PlayerUiState, modifier: 
         }
 
         Text(player.displayName, color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Medium)
-        Text("${player.cardCount} তাস", color = Color(0xFF94A3B8), fontSize = 8.sp)
-        Text("${player.totalScore} পয়েন্ট", color = Color(0xFFD97706), fontSize = 8.sp)
+        Text("${player.cardCount} cards", color = Color(0xFF94A3B8), fontSize = 8.sp)
+        Text("${player.totalScore} pts", color = Color(0xFFD97706), fontSize = 8.sp)
 
         if (player.isThinking) {
             Spacer(modifier = Modifier.height(4.dp))
-            Text("🤔 ভাবছে...", color = Color(0xFFF59E0B), fontSize = 8.sp)
+            Text("🤔 Thinking...", color = Color(0xFFF59E0B), fontSize = 8.sp)
         } else if (player.isLocked) {
             Spacer(modifier = Modifier.height(4.dp))
-            Text("✅ লক", color = Color(0xFF10B981), fontSize = 8.sp)
+            Text("✅ Locked", color = Color(0xFF10B981), fontSize = 8.sp)
         }
     }
 }
